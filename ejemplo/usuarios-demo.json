@@ -1,0 +1,17 @@
+{
+  "aviso": "Usuarios SOLO para probar la demo en local. No los uses en un panel publicado: crea los de verdad con node crear_usuario.mjs.",
+  "usuarios": [
+    {
+      "usuario": "marta",
+      "nombre": "Marta Souto",
+      "rol": "admin",
+      "clave": "l-VWGEcFlHQi"
+    },
+    {
+      "usuario": "tienda",
+      "nombre": "Mostrador",
+      "rol": "consulta",
+      "clave": "dayG_36MTGXr"
+    }
+  ]
+}

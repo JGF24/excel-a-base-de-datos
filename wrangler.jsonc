@@ -1,0 +1,13 @@
+// La demo pública: la carpeta publico/ (web estática), publicada en Cloudflare.
+// Se construye con:  node demo-publica/construir.mjs
+// Se publica con:    npx wrangler deploy
+{
+  "name": "excel-a-base-de-datos",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "publico",
+    // /login sirve login.html, y lo que no existe enseña 404.html.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

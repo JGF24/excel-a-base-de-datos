@@ -1,0 +1,17 @@
+{
+  "name": "excel-a-postgres",
+  "version": "1.0.0",
+  "description": "De Excel a base de datos: importador con limpieza, esquema PostgreSQL y panel web con informes",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "ejemplo": "python generar_excel_ejemplo.py",
+    "importar": "node importar.mjs ejemplo/ventas-la-molienda.xlsx",
+    "panel": "node servidor.mjs",
+    "test": "node --test pruebas.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "exceljs": "^4.4.0"
+  }
+}

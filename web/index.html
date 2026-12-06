@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Molienda · panel de ventas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2327548a'/><rect x='24' y='52' width='14' height='26' fill='white'/><rect x='43' y='36' width='14' height='42' fill='white'/><rect x='62' y='22' width='14' height='56' fill='white'/></svg>">
+<style>
+  :root { --fondo:#f3f5f9; --tarjeta:#fff; --texto:#172033; --suave:#5d6880; --borde:#e1e6ef; --azul:#27548a; --azul2:#3f7dc4; --verde:#1f8a5b; --rojo:#b3261e; --ambar:#9a6700; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; background:var(--fondo); color:var(--texto); line-height:1.45; }
+  .ancho { max-width:1180px; margin:0 auto; padding:0 24px; }
+  header { background:#14233b; color:#fff; padding:18px 0; }
+  header .ancho { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:1.25rem; font-weight:700; }
+  header small { display:block; color:#a9b8d0; font-weight:400; font-size:.85rem; }
+  .derecha { display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap; }
+  .pg { background:#27548a; border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:600; }
+  select { font:inherit; padding:7px 10px; border-radius:8px; border:1px solid #3a4f73; background:#1d3152; color:#fff; }
+  .quien { font-size:.88rem; color:#d5deec; } .quien small { display:inline; color:#a9b8d0; }
+  button.salir { background:transparent; color:#fff; border-color:#3a4f73; }
+  main.ancho { padding:24px 24px 48px; display:grid; gap:20px; }
+  .kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; }
+  .kpi { background:var(--tarjeta); border:1px solid var(--borde); border-radius:14px; padding:16px; }
+  .kpi span { display:block; color:var(--suave); font-size:.8rem; }
+  .kpi strong { font-size:1.55rem; font-weight:750; }
+  .kpi.alerta strong { color:var(--rojo); } .kpi.pend strong { color:var(--ambar); }
+  .dos { display:grid; grid-template-columns:1.25fr 1fr; gap:20px; }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:14px; padding:20px; min-width:0; }
+  h2 { font-size:1.02rem; margin-bottom:4px; }
+  .nota { color:var(--suave); font-size:.85rem; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { text-align:left; color:var(--suave); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; padding:6px 8px; border-bottom:1px solid var(--borde); }
+  td { padding:8px; border-bottom:1px solid #eef1f6; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .barra { display:grid; grid-template-columns:210px 1fr 78px; align-items:center; gap:10px; font-size:.88rem; padding:4px 0; }
+  .barra .nombre { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .barra .pista { background:#edf1f7; border-radius:6px; height:16px; overflow:hidden; }
+  .barra .relleno { background:linear-gradient(90deg, var(--azul), var(--azul2)); height:100%; border-radius:6px; }
+  .barra .valor { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  .meses { display:flex; align-items:flex-end; gap:14px; height:150px; padding-top:8px; }
+  .mes { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px; font-size:.8rem; color:var(--suave); }
+  .mes .col { width:100%; max-width:74px; background:#c9d8ec; border-radius:8px 8px 0 0; }
+  .mes.activo .col { background:linear-gradient(180deg, var(--azul2), var(--azul)); } .mes.activo { color:var(--texto); font-weight:700; }
+  .mes b { font-size:.82rem; color:var(--texto); }
+  .etq { display:inline-block; border-radius:999px; padding:2px 9px; font-size:.75rem; font-weight:600; }
+  .etq.rojo { background:#fde7e5; color:var(--rojo); } .etq.ambar { background:#fff4ce; color:var(--ambar); } .etq.verde { background:#e2f5ec; color:var(--verde); }
+  .imp { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:14px; }
+  .imp div { background:#f6f8fb; border-radius:10px; padding:10px 12px; font-size:.82rem; color:var(--suave); }
+  .imp b { display:block; font-size:1.2rem; color:var(--texto); }
+  ul.lista { list-style:none; font-size:.88rem; display:grid; gap:6px; }
+  ul.lista li { display:flex; gap:8px; align-items:baseline; }
+  textarea { width:100%; min-height:104px; font:.9rem/1.5 ui-monospace, Consolas, monospace; padding:12px; border:1px solid var(--borde); border-radius:10px; background:#0f1b2e; color:#e6edf7; resize:vertical; }
+  .botones { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+  button { font:inherit; font-size:.85rem; padding:7px 12px; border-radius:8px; border:1px solid var(--borde); background:#fff; cursor:pointer; }
+  button.principal { background:var(--azul); color:#fff; border-color:var(--azul); font-weight:600; }
+  .error { background:#fde7e5; color:var(--rojo); padding:10px 12px; border-radius:10px; font-size:.9rem; }
+  .res { overflow:auto; max-height:330px; border:1px solid var(--borde); border-radius:10px; }
+  .res table th { position:sticky; top:0; background:#f6f8fb; }
+  .pie { color:var(--suave); font-size:.8rem; margin-top:8px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns:repeat(2, 1fr); } .dos { grid-template-columns:1fr; } .imp { grid-template-columns:repeat(2, 1fr); } .barra { grid-template-columns:130px 1fr 70px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <h1>La Molienda · panel de ventas <small>Los datos del Excel, ya en una base de datos</small></h1>
+    <div class="derecha"><span class="pg">PostgreSQL</span><label>Mes <select id="mes"></select></label>
+      <span class="quien" id="quien"></span><button class="salir" id="salir">Salir</button></div>
+  </div>
+</header>
+
+<main class="ancho">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="dos">
+    <div class="tarjeta"><h2>Ventas por producto</h2><p class="nota" id="notaProd"></p><div id="productos"></div></div>
+    <div class="tarjeta"><h2>Ventas por mes</h2><p class="nota">Pulsa un mes para verlo.</p><div class="meses" id="meses"></div></div>
+  </section>
+
+  <section class="dos">
+    <div class="tarjeta"><h2>Mejores clientes del mes</h2><p class="nota">Cada cliente cuenta una vez, aunque en el Excel estuviera escrito de varias formas.</p>
+      <table><thead><tr><th>Cliente</th><th class="n">Pedidos</th><th class="n">Gastado</th></tr></thead><tbody id="clientes"></tbody></table></div>
+    <div class="tarjeta"><h2>Productos para reponer</h2><p class="nota">Stock en el mínimo o por debajo.</p>
+      <table><thead><tr><th>Producto</th><th class="n">Stock</th><th class="n">Mínimo</th><th></th></tr></thead><tbody id="reponer"></tbody></table></div>
+  </section>
+
+  <section class="tarjeta" id="importacion"></section>
+
+  <section class="tarjeta" id="consultas" hidden>
+    <h2>Pregúntale a tus datos (SQL)</h2>
+    <p class="nota">Solo lectura: desde aquí no se puede cambiar ni borrar nada.</p>
+    <textarea id="sql" spellcheck="false"></textarea>
+    <div class="botones">
+      <button class="principal" id="ejecutar">Ejecutar consulta</button>
+      <button data-sql="SELECT puesto, nombre, pedidos, gastado, ultimo_pedido&#10;FROM mejores_clientes&#10;ORDER BY puesto&#10;LIMIT 10">Mejores clientes</button>
+      <button data-sql="SELECT c.nombre AS categoria, sum(p.cantidad) AS unidades, sum(p.importe) AS ventas&#10;FROM pedidos p&#10;JOIN productos pr ON pr.id = p.producto_id&#10;JOIN categorias c ON c.id = pr.categoria_id&#10;GROUP BY c.nombre&#10;ORDER BY ventas DESC">Ventas por categoría</button>
+      <button data-sql="SELECT mes, ventas,&#10;       round(100 * (ventas - lag(ventas) OVER (ORDER BY mes)) / lag(ventas) OVER (ORDER BY mes), 1) AS cambio_pct&#10;FROM ventas_por_mes&#10;ORDER BY mes">Crecimiento mes a mes</button>
+      <button data-sql="SELECT to_char(fecha, 'Day') AS dia, count(*) AS pedidos, sum(importe) AS ventas&#10;FROM pedidos&#10;GROUP BY 1, extract(isodow FROM fecha)&#10;ORDER BY extract(isodow FROM fecha)">Ventas por día de la semana</button>
+    </div>
+    <div id="resultado"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const euros = (n) => Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nombreMes = (m) => new Date(m + '-15').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+const parametros = new URLSearchParams(location.search);
+
+// Todas las llamadas pasan por aquí: si la sesión ha caducado, vuelve a la página de entrada.
+async function pedir(ruta, opciones) {
+  const r = await fetch(ruta, opciones);
+  if (r.status === 401) { location.href = '/login'; return new Promise(() => {}); } // la página se va: no sigue nada
+  return r;
+}
+
+async function cargar(mes) {
+  const d = await pedir('/api/resumen' + (mes ? '?mes=' + mes : '')).then((r) => r.json());
+
+  $('mes').innerHTML = d.meses.map((m) => `<option value="${m.mes}" ${m.mes === d.mes ? 'selected' : ''}>${nombreMes(m.mes)}</option>`).join('');
+
+  const k = d.kpis;
+  $('kpis').innerHTML = [
+    ['Ventas del mes', euros(k.ventas), ''], ['Pedidos', k.pedidos, ''], ['Ticket medio', euros(k.ticket_medio), ''],
+    ['Clientes distintos', k.clientes, ''], ['Pendientes de enviar', k.pendientes, k.pendientes ? 'pend' : ''], ['Para reponer', k.a_reponer, k.a_reponer ? 'alerta' : ''],
+  ].map(([t, v, c]) => `<div class="kpi ${c}"><span>${t}</span><strong>${v}</strong></div>`).join('');
+
+  const maxP = Math.max(1, ...d.porProducto.map((p) => p.ventas));
+  $('notaProd').textContent = `${nombreMes(d.mes)}: ${d.porProducto.reduce((n, p) => n + p.unidades, 0)} unidades vendidas.`;
+  $('productos').innerHTML = d.porProducto.map((p) => `<div class="barra"><span class="nombre" title="${esc(p.nombre)}">${esc(p.nombre)}</span>
+    <span class="pista"><span class="relleno" style="display:block;width:${(p.ventas / maxP * 100).toFixed(1)}%"></span></span><span class="valor">${euros(p.ventas)}</span></div>`).join('') || '<p class="nota">Sin ventas este mes.</p>';
+
+  const maxM = Math.max(1, ...d.meses.map((m) => m.ventas));
+  $('meses').innerHTML = d.meses.map((m) => `<div class="mes ${m.mes === d.mes ? 'activo' : ''}" data-mes="${m.mes}" style="cursor:pointer">
+    <b>${Math.round(m.ventas).toLocaleString('es-ES')} €</b><span class="col" style="height:${Math.max(4, m.ventas / maxM * 100)}px"></span>${new Date(m.mes + '-15').toLocaleDateString('es-ES', { month: 'short' })}</div>`).join('');
+  document.querySelectorAll('.mes').forEach((e) => e.addEventListener('click', () => cargar(e.dataset.mes)));
+
+  $('clientes').innerHTML = d.clientes.map((c) => `<tr><td>${esc(c.nombre)}</td><td class="n">${c.pedidos}</td><td class="n">${euros(c.gastado)}</td></tr>`).join('');
+  $('reponer').innerHTML = d.reponer.map((r) => `<tr><td>${esc(r.nombre)}</td><td class="n">${r.stock}</td><td class="n">${r.stock_minimo}</td>
+    <td><span class="etq ${r.stock < r.stock_minimo ? 'rojo' : 'ambar'}">${r.stock < r.stock_minimo ? 'faltan ' + r.faltan : 'en el mínimo'}</span></td></tr>`).join('') || '<tr><td colspan="4">Todo el stock está por encima del mínimo.</td></tr>';
+
+  const i = d.importacion;
+  $('importacion').innerHTML = !i ? '<h2>Importación</h2><p class="nota">Todavía no se ha importado ningún Excel.</p>' : `
+    <h2>Última importación del Excel</h2><p class="nota">${esc(i.archivo)} · ${esc(i.fecha)}</p>
+    <div class="imp">
+      <div><b>${i.filas_leidas}</b>filas leídas</div>
+      <div><b>${i.pedidos_nuevos + i.ya_estaban}</b>pedidos válidos${i.ya_estaban ? ` (${i.ya_estaban} ya estaban)` : ''}</div>
+      <div><b>${i.formas_cliente} → ${i.clientes}</b>formas de escribir los clientes → clientes</div>
+      <div><b>${i.repetidas}</b>filas repetidas, sin duplicar</div>
+    </div>
+    <ul class="lista">
+      ${i.rechazadas.map((r) => `<li><span class="etq rojo">Fila ${r.fila}</span> ${esc(r.motivo)}. No se importó.</li>`).join('')}
+      ${i.avisos.map((a) => `<li><span class="etq ambar">Fila ${a.fila}</span> ${esc(a.aviso)}</li>`).join('')}
+      ${!i.rechazadas.length && !i.avisos.length ? '<li><span class="etq verde">Todo correcto</span> No hubo filas con problemas.</li>' : ''}
+    </ul>`;
+}
+
+async function ejecutar() {
+  const r = await pedir('/api/consulta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sql: $('sql').value }) });
+  const d = await r.json();
+  if (!r.ok) { $('resultado').innerHTML = `<p class="error">${esc(d.error)}</p>`; return; }
+  const celda = (v) => (v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : v);
+  $('resultado').innerHTML = `<div class="res"><table><thead><tr>${d.columnas.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${d.filas.map((f) => `<tr>${f.map((v) => `<td>${esc(celda(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="pie">${d.total} fila${d.total === 1 ? '' : 's'}${d.total > d.filas.length ? ` (se muestran ${d.filas.length})` : ''}</p>`;
+}
+
+$('mes').addEventListener('change', (e) => cargar(e.target.value));
+$('ejecutar').addEventListener('click', ejecutar);
+document.querySelectorAll('button[data-sql]').forEach((b) => b.addEventListener('click', () => { $('sql').value = b.dataset.sql; ejecutar(); }));
+
+// ?mes=2026-11 abre ese mes y ?consulta=2 lanza la consulta de ejemplo número 2.
+const ejemplos = [...document.querySelectorAll('button[data-sql]')];
+$('sql').value = ejemplos[0].dataset.sql;
+
+$('salir').addEventListener('click', async () => {
+  await fetch('/api/logout', { method: 'POST' });
+  location.href = '/login';
+});
+
+(async () => {
+  const yo = await pedir('/api/yo').then((r) => r.json());
+  $('quien').innerHTML = `${esc(yo.nombre)} <small>· ${yo.rol === 'admin' ? 'administración' : 'solo consulta'}</small>`;
+  // Las consultas SQL solo las ve quien administra (y el servidor lo vuelve a comprobar).
+  $('consultas').hidden = yo.rol !== 'admin';
+  await cargar(parametros.get('mes') || undefined);
+  const n = Number(parametros.get('consulta'));
+  if (yo.rol === 'admin' && n >= 1 && n <= ejemplos.length) ejemplos[n - 1].click();
+})();
+</script>
+</body>
+</html>
